@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Cancer Detection</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body { background:#f5f6fa; }
+        .result-card { border-radius:10px; }
+    </style>
+</head>
+
+<body>
+    <div class="container py-5">
+        <div class="card shadow-lg mx-auto result-card" style="max-width:600px;">
+            
+            <!-- Header -->
+            <div class="card-header bg-danger text-white text-center">
+                <h3>🩸 Blood Cancer Detection System</h3>
+            </div>
+            
+            <div class="card-body">
+
+                <!-- Form -->
+                <form action="/predict" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Full Name</label>
+                        <input type="text" name="name" class="form-control" required placeholder="Enter patient name">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Age</label>
+                        <input type="number" name="age" class="form-control" required placeholder="Enter age">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Upload Blood Sample Image</label>
+                        <input type="file" name="file" class="form-control" required>
+                    </div>
+
+                    <button class="btn btn-danger w-100">Predict</button>
+                </form>
+
+                <!-- Prediction Output -->
+                {% if result %}
+                <hr>
+                <div class="text-center">
+
+                    <h5 class="text-secondary">Patient: {{name}}, Age: {{age}}</h5>
+                    
+                    <img src="{{file_path}}" class="img-fluid rounded shadow-sm my-3" 
+                         alt="Blood Sample" style="max-height:350px;">
+
+                    <!-- RESULT COLOR LOGIC -->
+                    {% if 'Cancer' in result or result == 'Cancerous' %}
+                        <h4 class="fw-bold text-danger">⚠ Result: {{result}}</h4>
+                    {% else %}
+                        <h4 class="fw-bold text-success">✔ Result: {{result}}</h4>
+                    {% endif %}
+
+                    <p class="text-muted">Confidence: {{confidence}}%</p>
+                </div>
+                {% endif %}
+
+                <!-- Error Display -->
+                {% if error %}
+                <div class="alert alert-danger mt-3">{{ error }}</div>
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</body>
+</html>
